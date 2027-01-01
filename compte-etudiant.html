@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10264b">
+<title>Moundjoa International Academy — Compte étudiant</title>
+<style>
+:root{--navy:#10264b;--blue:#1d477e;--gold:#e5b642;--bg:#f3f6fb;--ink:#17243a;--muted:#64748b}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--navy);color:#fff;padding:16px 5%;display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{font-weight:800}.brand small{display:block;color:#f2d47c;margin-top:4px;font-weight:500}
+main{max-width:900px;margin:auto;padding:28px 5%}.hero{background:linear-gradient(120deg,var(--navy),var(--blue));color:white;border-radius:15px;padding:24px;margin-bottom:20px}.hero h1{margin:0 0 8px}.hero p{margin:0;color:#e4ebf5;line-height:1.5}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}.card{background:#fff;border:1px solid #e1e8f0;border-radius:13px;padding:20px;box-shadow:0 4px 15px #10264b0b}h2{font-size:20px;margin:0 0 14px}
+label{display:block;font-weight:700;font-size:14px;margin:12px 0 6px}input,select{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:8px;font:inherit;background:white}
+button{border:0;border-radius:8px;padding:12px 16px;font:inherit;font-weight:700;background:var(--gold);color:var(--ink);cursor:pointer;margin-top:14px}.alt{background:#e8eef6;color:var(--navy)}.full{width:100%}
+.msg{padding:12px;background:#f1f5f9;border-radius:8px;margin-top:12px;line-height:1.45}.hidden{display:none}.pill{display:inline-block;padding:5px 9px;border-radius:20px;background:#edf3fa;color:var(--blue);font-size:12px;font-weight:700}
+.progress{height:10px;background:#e5eaf1;border-radius:9px;overflow:hidden;margin:10px 0}.bar{height:100%;width:0;background:var(--gold)}
+footer{text-align:center;background:#0b1b35;color:#dce5f2;padding:22px 5%;font-size:13px;line-height:1.7}
+</style></head>
+<body>
+<header><div class="brand">✦ MOUNDJOA INTERNATIONAL ACADEMY<small>Le savoir pour tous, l'excellence sans frontières.</small></div><span>ÉTAPE 6</span></header>
+<main>
+<section class="hero"><h1>Votre compte étudiant</h1><p>Cette étape présente le parcours d'inscription et un tableau de bord de démonstration. Vous pourrez tester le parcours sur cet appareil.</p></section>
+<section id="register" class="grid">
+<div class="card"><h2>🧑‍🎓 Créer un compte démo</h2>
+<label for="name">Nom complet</label><input id="name" autocomplete="name" placeholder="Nom et prénom">
+<label for="contact">Téléphone ou e-mail</label><input id="contact" autocomplete="email" placeholder="+237… ou adresse e-mail">
+<label for="country">Pays</label><select id="country"><option>Cameroun</option><option>RDC</option><option>Gabon</option><option>Sénégal</option><option>Côte d'Ivoire</option><option>Autre pays africain</option><option>Autre pays</option></select>
+<label for="level">Niveau d'études</label><select id="level"><option>4e</option><option>3e</option><option>2nde</option><option>1ère</option><option>Terminale</option><option>BTS</option><option>Licence</option><option>Master</option><option>Doctorat</option></select>
+<button class="full" onclick="createDemo()">Créer mon compte de démonstration</button>
+<div class="msg">Aucun mot de passe n'est demandé dans cette maquette. N'entrez pas d'information confidentielle.</div>
+</div>
+<div class="card"><h2>🔐 Connexion</h2><p>Dans la version finale, les étudiants pourront se connecter avec leur téléphone ou leur adresse e-mail, après vérification sécurisée.</p><p class="pill">Authentification sécurisée à intégrer</p><div class="msg">La connexion réelle nécessitera un service d'authentification et une base de données sécurisée.</div></div>
+</section>
+<section id="dashboard" class="hidden">
+<div class="card" style="margin-bottom:16px"><span class="pill">ESPACE ÉTUDIANT — DÉMO LOCALE</span><h2 id="hello" style="margin-top:12px">Bienvenue</h2><p id="details"></p><button class="alt" onclick="resetDemo()">Réinitialiser la démonstration</button></div>
+<div class="grid">
+<div class="card"><h2>📈 Ma progression</h2><p>Exercices de démonstration terminés : <strong id="done">0</strong></p><div class="progress"><div class="bar" id="bar"></div></div><small>Progression enregistrée uniquement dans ce navigateur.</small></div>
+<div class="card"><h2>✍️ Exercice du jour</h2><p>Mathématiques : 3x + 5 = 20. Quelle est la valeur de x ?</p><label><input style="width:auto" type="radio" name="answer" value="4"> 4</label><label><input style="width:auto" type="radio" name="answer" value="5"> 5</label><label><input style="width:auto" type="radio" name="answer" value="6"> 6</label><button onclick="answer()">Valider ma réponse</button><div class="msg" id="feedback">Votre résultat apparaîtra ici.</div></div>
+</div>
+</section>
+<p style="color:var(--muted);line-height:1.5;margin-top:20px"><strong>Transparence :</strong> cette version est une maquette interactive. Les comptes ne sont pas encore créés sur Internet et les données ne sont pas synchronisées entre appareils. Avant un lancement public, nous ajouterons une authentification sécurisée, une base de données, une politique de confidentialité et des contrôles de protection des mineurs.</p>
+</main>
+<footer>Fondateur : Moundjoa Marcel Loïc Brondonne<br>© Moundjoa International Academy — Projet en développement</footer>
+<script>
+function createDemo(){
+ const name=document.getElementById('name').value.trim(),contact=document.getElementById('contact').value.trim();
+ if(!name||!contact){alert('Veuillez remplir le nom complet et le téléphone ou l’e-mail.');return}
+ const profile={name,contact,country:document.getElementById('country').value,level:document.getElementById('level').value,done:0};
+ try{localStorage.setItem('mia_demo_profile',JSON.stringify(profile));}catch(e){}
+ show(profile);
+}
+function show(p){document.getElementById('register').classList.add('hidden');document.getElementById('dashboard').classList.remove('hidden');document.getElementById('hello').textContent='Bienvenue, '+p.name+' !';document.getElementById('details').textContent=p.country+' • Niveau : '+p.level+' • Identifiant : '+p.contact;document.getElementById('done').textContent=p.done||0;document.getElementById('bar').style.width=(p.done?100:0)+'%'}
+function answer(){const a=document.querySelector('input[name="answer"]:checked');if(!a){alert('Choisissez une réponse.');return}const f=document.getElementById('feedback');if(a.value==='5'){f.textContent='Bonne réponse ! 3x + 5 = 20, donc 3x = 15 et x = 5.';let p=JSON.parse(localStorage.getItem('mia_demo_profile')||'{}');if(!p.done){p.done=1;localStorage.setItem('mia_demo_profile',JSON.stringify(p));document.getElementById('done').textContent='1';document.getElementById('bar').style.width='25%'}}else{f.textContent='Réessayez : soustrayez 5, puis divisez par 3. La réponse est 5.'}}
+function resetDemo(){localStorage.removeItem('mia_demo_profile');location.reload()}
+</script></body></html>

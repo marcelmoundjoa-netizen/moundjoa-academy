@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10264b">
+<title>MIA — Tableau de bord administrateur</title>
+<style>
+:root{--navy:#10264b;--blue:#1d477e;--gold:#e5b642;--bg:#f3f6fb;--ink:#17243a;--muted:#64748b}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--navy);color:white;padding:17px 5%;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-weight:800}.brand small{display:block;color:#f2d47c;font-weight:500;margin-top:4px}
+main{max-width:1100px;margin:auto;padding:26px 5%}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+h1{margin:0;font-size:27px}p{color:var(--muted);line-height:1.5}.badge{background:#fff3d1;color:#73540c;border-radius:20px;padding:7px 11px;font-size:12px;font-weight:700}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}.stat,.panel{background:white;border:1px solid #e1e8f0;border-radius:13px;padding:18px;box-shadow:0 4px 15px #10264b0b}
+.stat span{font-size:13px;color:var(--muted)}.stat strong{display:block;font-size:29px;margin-top:8px;color:var(--navy)}
+.layout{display:grid;grid-template-columns:1.2fr .8fr;gap:16px;margin-top:18px}.panel h2{font-size:19px;margin:0 0 14px}
+.actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px}
+button{border:0;border-radius:8px;padding:12px 13px;background:var(--gold);font-weight:700;cursor:pointer;color:var(--ink)}button.alt{background:#eaf0f7;color:var(--navy)}
+label{display:block;font-weight:700;font-size:13px;margin:11px 0 5px}input,select,textarea{width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:8px;font:inherit}textarea{min-height:85px;resize:vertical}
+.notice{background:#fff8e7;border-left:4px solid var(--gold);padding:13px;border-radius:8px;margin-top:16px;color:#59471b;line-height:1.5}
+#message{margin-top:12px;padding:12px;background:#eef4fa;border-radius:8px;min-height:42px;color:var(--navy)}
+footer{text-align:center;background:#0b1b35;color:#dce5f2;padding:22px 5%;font-size:13px;line-height:1.7}
+@media(max-width:700px){.layout{grid-template-columns:1fr}}
+</style></head>
+<body>
+<header><div class="brand">✦ MOUNDJOA INTERNATIONAL ACADEMY<small>Administration centrale</small></div><span class="badge">APERÇU — DÉMO</span></header>
+<main>
+<div class="top"><div><h1>Tableau de bord du fondateur</h1><p>Vue de démonstration de l'administration de l'académie.</p></div><span class="badge">Fondateur : Moundjoa Marcel Loïc Brondonne</span></div>
+<section class="stats">
+<div class="stat"><span>Étudiants inscrits</span><strong>0</strong></div>
+<div class="stat"><span>Cours publiés</span><strong>0</strong></div>
+<div class="stat"><span>Épreuves disponibles</span><strong>0</strong></div>
+<div class="stat"><span>Paiements confirmés</span><strong>0</strong></div>
+</section>
+<div class="layout">
+<section class="panel"><h2>⚙️ Gestion de la plateforme</h2><div class="actions">
+<button onclick="say('Gestion des étudiants : à connecter à la base de données.')">Étudiants</button>
+<button onclick="say('Gestion des enseignants : à connecter à la base de données.')">Enseignants</button>
+<button onclick="say('Catalogue des cours : à connecter à la base de données.')">Cours</button>
+<button onclick="say('Bibliothèque des épreuves : à connecter à la base de données.')">Épreuves</button>
+<button onclick="say('Gestion des matières et filières : à connecter à la base de données.')">Matières & filières</button>
+<button onclick="say('Statistiques : les données apparaîtront après connexion au serveur.')">Statistiques</button>
+</div><div id="message" aria-live="polite">Sélectionnez une rubrique pour voir son état.</div>
+<div class="notice"><strong>Organisation prévue :</strong> tu es l'administrateur principal au lancement. Tu pourras ensuite attribuer des rôles limités à des enseignants ou administrateurs de confiance.</div>
+</section>
+<section class="panel"><h2>➕ Préparer un contenu</h2>
+<label for="kind">Type de contenu</label><select id="kind"><option>Cours</option><option>Épreuve officielle passée</option><option>Exercice d'entraînement</option><option>Simulation générée par IA</option></select>
+<label for="title">Titre</label><input id="title" placeholder="Ex. Équations du premier degré">
+<label for="country">Pays / programme</label><input id="country" placeholder="Ex. Cameroun">
+<label for="level">Niveau</label><input id="level" placeholder="Ex. 4e, Terminale, Licence 1">
+<label for="subject">Matière / filière</label><input id="subject" placeholder="Ex. Mathématiques">
+<button style="width:100%" onclick="prepare()">Préparer la fiche</button>
+<p id="draft" class="notice">Le formulaire prépare un aperçu local. Il ne publie aucun contenu en ligne.</p>
+</section>
+</div>
+<p style="font-size:13px;margin-top:18px"><strong>Sécurité avant lancement :</strong> accès administrateur protégé par authentification forte, rôles et permissions, journal des actions, sauvegardes et hébergement sécurisé. Ne partage jamais les identifiants administrateur.</p>
+</main>
+<footer>MOUNDJOA INTERNATIONAL ACADEMY<br>Le savoir pour tous, l'excellence sans frontières.</footer>
+<script>
+function say(t){document.getElementById('message').textContent=t}
+function prepare(){let vals=['kind','title','country','level','subject'].map(id=>document.getElementById(id).value.trim());if(vals.slice(1).some(v=>!v)){document.getElementById('draft').textContent='Veuillez remplir le titre, le pays, le niveau et la matière.';return}document.getElementById('draft').textContent='Fiche préparée (non publiée) : '+vals.join(' • ')+'. Elle devra être vérifiée puis enregistrée sur le serveur.'}
+</script></body></html>

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10264b">
+<title>Moundjoa International Academy — Espace étudiant</title>
+<style>
+:root{--navy:#10264b;--blue:#1d477e;--gold:#e5b642;--bg:#f3f6fb;--ink:#17243a;--muted:#64748b}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--navy);color:white;padding:15px 5%;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-weight:800;line-height:1.15}.brand small{display:block;color:#f2d47c;font-weight:500;margin-top:4px}
+main{max-width:1050px;margin:auto;padding:28px 5%}.welcome{background:linear-gradient(120deg,var(--navy),var(--blue));color:white;border-radius:16px;padding:25px;margin-bottom:22px}.welcome h1{margin:0 0 8px;font-size:clamp(25px,4vw,36px)}.welcome p{margin:0;color:#e1e9f4;line-height:1.5}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}.panel{background:white;border:1px solid #e1e8f0;border-radius:14px;padding:20px;box-shadow:0 4px 15px #10264b0b}
+h2{font-size:21px;margin:0 0 15px}label{display:block;font-size:14px;font-weight:700;margin:13px 0 6px}
+select,button{font:inherit}select{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:8px;background:white}
+button{border:0;border-radius:8px;padding:12px 16px;font-weight:700;cursor:pointer;background:var(--gold);color:var(--ink);margin-top:14px}
+.secondary{background:#e9eff7;color:var(--navy)}.result{margin-top:14px;padding:13px;background:#f2f6fb;border-radius:9px;line-height:1.5;min-height:50px}
+.exercise{border-left:4px solid var(--gold);padding:12px;background:#fff9e9;border-radius:8px;line-height:1.5}
+.options label{font-weight:500;display:flex;align-items:center;gap:9px;margin:10px 0}.options input{width:auto}
+small.note{display:block;color:var(--muted);line-height:1.5;margin-top:12px}
+footer{text-align:center;background:#0b1b35;color:#dce5f2;padding:22px 5%;font-size:13px;line-height:1.7}
+</style></head>
+<body>
+<header><div class="brand">✦ MOUNDJOA INTERNATIONAL ACADEMY<small>Le savoir pour tous, l'excellence sans frontières.</small></div><span>ESPACE DÉMO</span></header>
+<main>
+<section class="welcome"><h1>Bienvenue dans votre espace d'apprentissage</h1><p>Choisissez votre pays, votre niveau et votre matière pour découvrir un parcours adapté. Cette version est une démonstration locale.</p></section>
+<div class="grid">
+<section class="panel"><h2>📘 Trouver mes cours</h2>
+<label for="country">Pays / programme</label><select id="country"><option>Cameroun</option><option>République démocratique du Congo</option><option>Gabon</option><option>Sénégal</option><option>Côte d'Ivoire</option><option>Autre pays</option></select>
+<label for="level">Niveau d'études</label><select id="level"><option>4e</option><option>3e</option><option>2nde</option><option>1ère</option><option>Terminale</option><option>BTS</option><option>Licence 1</option><option>Licence 2</option><option>Licence 3</option><option>Master</option><option>Doctorat</option></select>
+<label for="subject">Matière / domaine</label><select id="subject"><option>Mathématiques</option><option>Français</option><option>Anglais</option><option>Physique-Chimie</option><option>Histoire-Géographie</option><option>SVT</option><option>Informatique</option><option>Droit</option><option>Économie</option><option>Agriculture</option></select>
+<button onclick="showCourse()">Afficher mon parcours</button><div class="result" id="courseResult" aria-live="polite">Votre sélection apparaîtra ici.</div>
+</section>
+<section class="panel"><h2>📝 Mini-exercice de démonstration</h2><p>Mathématiques — niveau 4e</p><div class="exercise">Si 3x + 5 = 20, quelle est la valeur de x ?</div>
+<div class="options"><label><input type="radio" name="answer" value="4"> 4</label><label><input type="radio" name="answer" value="5"> 5</label><label><input type="radio" name="answer" value="6"> 6</label></div>
+<button onclick="checkAnswer()">Vérifier ma réponse</button><div class="result" id="answerResult" aria-live="polite">Choisissez une réponse puis vérifiez.</div>
+</section>
+<section class="panel"><h2>📂 Bibliothèque d'épreuves</h2><p>La bibliothèque accueillera les annales officielles, les corrigés autorisés et les sujets d'entraînement classés par pays, examen, année et matière.</p><div class="result">Exemple de classement : Cameroun → BEPC → Mathématiques → Annales et corrigés.</div><small class="note">Les documents officiels devront être vérifiés et publiés dans le respect des droits d'auteur. Les sujets générés par IA seront signalés comme simulations.</small></section>
+<section class="panel"><h2>🤖 Assistant pédagogique</h2><p>L'assistant pourra expliquer une leçon, guider la résolution d'un exercice et proposer des questions adaptées au niveau choisi.</p><div class="result">Statut : fonctionnalité à connecter à un service d'intelligence artificielle lors du développement technique.</div></section>
+</div>
+<p class="note"><strong>À savoir :</strong> cette démonstration fonctionne dans le navigateur, mais n'enregistre pas de compte et n'envoie aucune donnée. Les comptes sécurisés, les cours réels, l'IA et les paiements MTN Mobile Money / Orange Money nécessiteront un serveur et des intégrations officielles.</p>
+</main>
+<footer>Fondateur : Moundjoa Marcel Loïc Brondonne<br>© Moundjoa International Academy — Projet en développement</footer>
+<script>
+function showCourse(){let c=document.getElementById('country').value,l=document.getElementById('level').value,s=document.getElementById('subject').value;document.getElementById('courseResult').textContent=`Parcours sélectionné : ${c} • ${l} • ${s}. Les ressources correspondantes seront ajoutées dans la bibliothèque.`}
+function checkAnswer(){let a=document.querySelector('input[name="answer"]:checked');let r=document.getElementById('answerResult');if(!a){r.textContent='Veuillez sélectionner une réponse.';return}r.textContent=a.value==='5'?'Bonne réponse ! 3x + 5 = 20, donc 3x = 15 et x = 5.':'Pas encore. Soustrayez 5 des deux côtés : 3x = 15, puis divisez par 3. La réponse est 5.'}
+</script></body></html>

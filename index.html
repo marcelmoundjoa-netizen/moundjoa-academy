@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10264b">
+<title>Moundjoa International Academy</title>
+<style>
+:root{--navy:#10264b;--blue:#1d477e;--gold:#e5b642;--ink:#17243a;--muted:#617087;--bg:#f4f7fb}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:var(--bg)}
+header{background:var(--navy);color:white;padding:16px 6%;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.3px}.mark{width:42px;height:42px;border-radius:50%;background:var(--gold);color:var(--navy);display:grid;place-items:center;font-size:23px}
+nav{display:flex;gap:18px;flex-wrap:wrap}nav a{color:white;text-decoration:none;font-size:14px}
+.hero{padding:58px 6% 52px;background:linear-gradient(120deg,#10264b,#1d477e);color:white}
+.hero-inner{max-width:1050px;margin:auto}.eyebrow{color:#f5d77e;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;font-size:12px}
+h1{font-size:clamp(32px,5vw,54px);line-height:1.08;margin:12px 0;max-width:760px}.hero p{font-size:18px;line-height:1.6;color:#e6edf7;max-width:680px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}.btn{border:0;border-radius:9px;padding:13px 19px;font-weight:700;cursor:pointer}.primary{background:var(--gold);color:#17243a}.secondary{background:transparent;border:1px solid #dce5f1;color:white}
+main{max-width:1050px;margin:0 auto;padding:34px 6%}.section-title{font-size:25px;margin:0 0 8px}.sub{color:var(--muted);margin:0 0 22px;line-height:1.5}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}.card{background:white;border:1px solid #e3e9f1;border-radius:14px;padding:20px;box-shadow:0 5px 18px #142b4b0b}.icon{font-size:27px}.card h3{margin:12px 0 7px}.card p{margin:0;color:var(--muted);line-height:1.5;font-size:14px}
+.notice{margin-top:25px;background:#fff8e7;border-left:4px solid var(--gold);padding:15px 17px;border-radius:8px;line-height:1.5}
+footer{text-align:center;background:#0b1b35;color:#d8e1ef;padding:25px 6%;font-size:13px;line-height:1.7}
+.modal{display:none;position:fixed;inset:0;background:#08152dcc;align-items:center;justify-content:center;padding:18px}.modal.show{display:flex}.dialog{background:white;border-radius:14px;padding:24px;width:min(440px,100%)}.dialog h2{margin-top:0}.dialog label{display:block;margin:12px 0 5px;font-size:14px;font-weight:700}.dialog input,.dialog select{width:100%;padding:12px;border:1px solid #ccd5e1;border-radius:8px;font-size:15px}.close{float:right;background:none;border:0;font-size:22px;cursor:pointer}
+@media(max-width:600px){header{align-items:flex-start;flex-direction:column}nav{gap:12px}.hero{padding-top:42px}.hero p{font-size:16px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><div class="mark">✦</div><span>MOUNDJOA<br>INTERNATIONAL ACADEMY</span></div>
+  <nav><a href="#domaines">Domaines</a><a href="#fonctionnement">Fonctionnement</a><a href="#fondateur">Fondateur</a></nav>
+</header>
+<section class="hero">
+ <div class="hero-inner">
+  <div class="eyebrow">Apprendre • S'entraîner • Réussir</div>
+  <h1>Le savoir pour tous, l'excellence sans frontières.</h1>
+  <p>Un espace d'apprentissage pour les élèves, les étudiants et les personnes curieuses d'apprendre, avec des cours, des exercices et des entraînements adaptés à leur niveau.</p>
+  <div class="actions"><button class="btn primary" onclick="openForm()">Créer mon compte</button><button class="btn secondary" onclick="document.querySelector('#domaines').scrollIntoView({behavior:'smooth'})">Découvrir les matières</button></div>
+ </div>
+</section>
+<main>
+ <section id="domaines">
+  <h2 class="section-title">Explorez votre espace d'apprentissage</h2>
+  <p class="sub">De la classe de 4e aux études universitaires, avec des parcours à développer selon les programmes de chaque pays.</p>
+  <div class="grid">
+   <article class="card"><div class="icon">📚</div><h3>Cours</h3><p>Leçons organisées par niveau, matière, chapitre et filière.</p></article>
+   <article class="card"><div class="icon">📝</div><h3>Épreuves & examens</h3><p>Annales, sujets d'entraînement, examens blancs et corrigés.</p></article>
+   <article class="card"><div class="icon">🧠</div><h3>Assistant pédagogique</h3><p>Un accompagnement pour comprendre les notions et progresser pas à pas.</p></article>
+   <article class="card"><div class="icon">🌍</div><h3>Langues & pays</h3><p>Des contenus adaptés aux langues et aux programmes scolaires locaux.</p></article>
+  </div>
+ </section>
+ <section id="fonctionnement" style="margin-top:38px">
+  <h2 class="section-title">Un accès pensé pour l'Afrique</h2>
+  <p class="sub">Le projet prévoit un accès gratuit pour les utilisateurs en Afrique et des abonnements pour les utilisateurs des autres continents. Les services payants et leurs moyens de paiement seront activés après mise en place des intégrations nécessaires.</p>
+  <div class="notice"><strong>Important :</strong> cette première maquette présente le projet. Les comptes, les cours, les corrections, l'intelligence artificielle et les paiements ne sont pas encore connectés à un serveur.</div>
+ </section>
+ <section id="fondateur" style="margin-top:38px">
+  <h2 class="section-title">Une initiative portée par</h2>
+  <p class="sub"><strong>Moundjoa Marcel Loïc Brondonne</strong><br>Fondateur de Moundjoa International Academy.</p>
+ </section>
+
+<section style="max-width:1050px;margin:24px auto;padding:0 6%;"><h2>Accès à la plateforme</h2><div style="display:flex;gap:12px;flex-wrap:wrap"><a style="background:#e5b642;color:#17243a;padding:12px 16px;border-radius:8px;text-decoration:none;font-weight:bold" href="espace-etudiant.html">Espace étudiant</a><a style="background:#e5b642;color:#17243a;padding:12px 16px;border-radius:8px;text-decoration:none;font-weight:bold" href="compte-etudiant.html">Compte étudiant</a><a style="background:#e5b642;color:#17243a;padding:12px 16px;border-radius:8px;text-decoration:none;font-weight:bold" href="administration.html">Administration (démo)</a></div></section>
+</main>
+<footer>MOUNDJOA INTERNATIONAL ACADEMY<br>« Le savoir pour tous, l'excellence sans frontières. »<br>© 2026 — Projet éducatif en développement</footer>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="formtitle">
+ <div class="dialog"><button class="close" onclick="closeForm()" aria-label="Fermer">×</button><h2 id="formtitle">Préinscription</h2>
+ <p style="color:#617087">La création réelle des comptes sera activée dans une prochaine étape.</p>
+ <label for="fullname">Nom complet</label><input id="fullname" placeholder="Votre nom et prénom">
+ <label for="contact">Téléphone ou adresse e-mail</label><input id="contact" placeholder="+237… ou nom@exemple.com">
+ <label for="country">Pays</label><input id="country" placeholder="Votre pays">
+ <button class="btn primary" style="margin-top:16px;width:100%" onclick="alert('Merci ! Cette maquette ne transmet ni n’enregistre encore vos informations.')">Continuer</button>
+ </div>
+</div>
+<script>
+function openForm(){document.getElementById('modal').classList.add('show')}
+function closeForm(){document.getElementById('modal').classList.remove('show')}
+document.getElementById('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeForm()});
+</script>
+</body></html>
